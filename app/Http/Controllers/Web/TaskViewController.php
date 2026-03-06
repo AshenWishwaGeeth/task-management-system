@@ -44,6 +44,16 @@ class TaskViewController extends Controller
         return view('tasks.create');
     }
 
+    public function trash()
+    {
+        $tasks = Task::onlyTrashed()
+            ->where('user_id', Auth::id())
+            ->latest('deleted_at')
+            ->paginate(10);
+
+        return view('tasks.trash', compact('tasks'));
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -99,23 +109,23 @@ class TaskViewController extends Controller
 
     public function restore($id)
     {
-        $task = Task::withTrashed()->findOrFail($id);
+        $task = Task::onlyTrashed()->findOrFail($id);
         $this->authorize('restore', $task);
         
         $task->restore();
 
-        return redirect()->route('tasks.index')
+        return redirect()->route('tasks.trash')
             ->with('success', 'Task restored successfully.');
     }
 
     public function forceDelete($id)
     {
-        $task = Task::withTrashed()->findOrFail($id);
+        $task = Task::onlyTrashed()->findOrFail($id);
         $this->authorize('forceDelete', $task);
         
         $task->forceDelete();
 
-        return redirect()->route('tasks.index')
+        return redirect()->route('tasks.trash')
             ->with('success', 'Task permanently deleted.');
     }
 }

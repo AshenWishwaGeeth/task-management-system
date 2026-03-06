@@ -23,6 +23,20 @@
         .priority-low {
             border-left: 4px solid #28a745;
         }
+        .trash-btn {
+            background-color: #dc3545 !important;
+            border-color: #dc3545 !important;
+            color: #ffffff !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .trash-btn:hover,
+        .trash-btn:focus {
+            background-color: #bb2d3b !important;
+            border-color: #b02a37 !important;
+            color: #ffffff !important;
+        }
     </style>
 </head>
 <body>
@@ -67,9 +81,14 @@
                 <h2>My Tasks</h2>
             </div>
             <div class="col text-end">
-                <a href="{{ route('tasks.create') }}" class="btn btn-primary">
-                    <i class="bi bi-plus-circle"></i> New Task
-                </a>
+                <div class="btn-group" role="group" aria-label="Task actions">
+                    <a href="{{ route('tasks.trash') }}" class="btn trash-btn" title="Trash Details">
+                        <i class="bi bi-trash3-fill"></i> Trash
+                    </a>
+                    <a href="{{ route('tasks.create') }}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> New Task
+                    </a>
+                </div>
             </div>
         </div>
 

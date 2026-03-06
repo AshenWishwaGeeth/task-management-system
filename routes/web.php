@@ -75,6 +75,7 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
     // Task routes
     Route::get('/tasks', [TaskViewController::class, 'index'])->name('tasks.index');
+    Route::get('/tasks/trash', [TaskViewController::class, 'trash'])->name('tasks.trash');
     Route::get('/tasks/create', [TaskViewController::class, 'create'])->name('tasks.create');
     Route::post('/tasks', [TaskViewController::class, 'store'])->name('tasks.store');
     Route::get('/tasks/{task}/edit', [TaskViewController::class, 'edit'])->name('tasks.edit');
